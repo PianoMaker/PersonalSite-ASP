@@ -1,7 +1,7 @@
 ﻿:root {
     --coffee-color: #F3EFE8;
-    --tea-color: #F8F8CC;
-    --font-bright-color: #e66b2c;
+    --tea-color: #ffffcc; /*#F8F8CC;*/
+    --font-bright-color: #925840; /*#e66b2c;*/
     --accent-color: #e66b2c;
     --spacing: 0.25rem;
 }
@@ -17,31 +17,14 @@ html {
   }
 }
 
+/*#navbar, .home-navbar {
+    background-color: #2f0608;
+}*/
+
 .navbar{
     z-index: 100;
     height:calc(var(--spacing) * 12);
 }
-
-.home-navbar {
-    background-color: #24485f !important;
-    border-bottom-color: #193548 !important;
-}
-
-.home-navbar .nav-link,
-.home-navbar .language-switcher a {
-    color: #f8f4eb !important;
-}
-
-.home-navbar .nav-link:hover,
-.home-navbar .language-switcher a:hover {
-    color: #ffffff !important;
-}
-
-.home-navbar .language-switcher .text-muted {
-    color: #cbd8df !important;
-}
-
-
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
@@ -68,6 +51,13 @@ footer {
 
 .language-switcher {
     padding: 0 3rem 0 0;    
+}
+
+aside {
+    padding: 0 3rem 0 0;
+    border-right: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
 }
 
 
@@ -147,7 +137,7 @@ footer {
     max-width: 1100px;
     width: 100%;
     margin: 0 auto;
-    padding: 3rem 2rem;
+    padding: 9rem 2rem 1rem 2rem;
 }
 
 .hero-inner {
@@ -320,6 +310,25 @@ footer {
     .language-switcher a:hover {
         color: var(--font-bright-color) !important;
     }
+
+.navbar.home-navbar {
+    background: #24485f !important;
+    border-bottom-color: #193548 !important;
+}
+
+.navbar.home-navbar .nav-link,
+.navbar.home-navbar .language-switcher a {
+    color: #f8f4eb !important;
+}
+
+.navbar.home-navbar .nav-link:hover,
+.navbar.home-navbar .language-switcher a:hover {
+    color: #ffffff !important;
+}
+
+.navbar.home-navbar .language-switcher .text-muted {
+    color: #cbd8df !important;
+}
 
 /* На широкому екрані — 2 колонки */
 @media (min-width: 1000px) {
