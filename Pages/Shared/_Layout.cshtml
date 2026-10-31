@@ -52,9 +52,14 @@
 
 </head>
 
+@{
+    var isHomePage = Context.Request.Path.Equals("/uk", StringComparison.OrdinalIgnoreCase) ||
+                     Context.Request.Path.Equals("/en", StringComparison.OrdinalIgnoreCase);
+}
+
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-light bg-coffee border-bottom box-shadow">
+        <nav class="navbar navbar-expand-sm navbar-light bg-coffee border-bottom box-shadow @(isHomePage ? "home-navbar" : "")">
             <div class="container">
 
                @*  <a class="navbar-brand" href="@(Context.Request.Path.StartsWithSegments("/en") ? "/en" : "/uk")">

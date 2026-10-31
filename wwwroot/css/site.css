@@ -3,6 +3,7 @@
     --tea-color: #F8F8CC;
     --font-bright-color: #e66b2c;
     --accent-color: #e66b2c;
+    --spacing: 0.25rem;
 }
 
 
@@ -18,6 +19,26 @@ html {
 
 .navbar{
     z-index: 100;
+    height:calc(var(--spacing) * 12);
+}
+
+.home-navbar {
+    background-color: #24485f !important;
+    border-bottom-color: #193548 !important;
+}
+
+.home-navbar .nav-link,
+.home-navbar .language-switcher a {
+    color: #f8f4eb !important;
+}
+
+.home-navbar .nav-link:hover,
+.home-navbar .language-switcher a:hover {
+    color: #ffffff !important;
+}
+
+.home-navbar .language-switcher .text-muted {
+    color: #cbd8df !important;
 }
 
 
