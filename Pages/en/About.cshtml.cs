@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace PersonalSite.Pages.uk
+namespace PersonalSite.Pages.en
 {
     public class AboutModel : PageModel
     {
