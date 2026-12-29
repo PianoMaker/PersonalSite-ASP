@@ -1,0 +1,3 @@
+﻿сайт хоститься на https://smarter.asp
+домен - на https://regery.com/
+деплой через GitHub Actions
