@@ -5,8 +5,9 @@ namespace PersonalSite.Pages.en
 {
     public class ResearhModel : PageModel
     {
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            return RedirectPermanent("/en/Research");
         }
     }
 }

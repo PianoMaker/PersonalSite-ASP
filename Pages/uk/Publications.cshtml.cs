@@ -5,8 +5,9 @@ namespace PersonalSite.Pages.uk
 {
     public class PublicationsModel : PageModel
     {
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            return RedirectPermanent("/uk/Research");
         }
     }
 }

@@ -1,0 +1,44 @@
+@page
+@model PersonalSite.Pages.en.ResearchModel
+@{
+    ViewData["Title"] = "Research";
+    ViewData["Description"] = "Research publications by Andrii Bondarenko on electronic music, music education and contemporary musical culture, including selected English-language articles.";
+}
+
+<div class="bio-page coffebackground">
+    <div class="page-layout">
+        <div class="page-content">
+            <div class="page-intro">
+                <h1>Research</h1>
+            </div>
+
+            <div class="music page-section">
+                <section class="subsetion" id="articles">
+                    <h2>Selected publications in English</h2>
+                    <ul class="publications-list">
+                        @foreach (var work in Model.Works.Where(w => w.Subsection == "articles-en" && !string.IsNullOrWhiteSpace(w.EnTitle)))
+                        {
+                            <li>
+                                @if (work.Links.Any())
+                                {
+                                    <a href="@work.Links.First().Url" target="_blank" rel="noopener noreferrer">
+                                        <strong>@Html.Raw(work.EnTitle)</strong>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <strong>@Html.Raw(work.EnTitle)</strong>
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(work.EnMeta))
+                                {
+                                    <span>@Html.Raw(work.EnMeta)</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

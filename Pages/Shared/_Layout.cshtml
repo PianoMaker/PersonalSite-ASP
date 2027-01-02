@@ -1,17 +1,130 @@
-﻿<!DOCTYPE html>
-<html lang="uk">
+﻿@{
+    var currentPagePath = Context.Request.Path.Value ?? "/";
+    if (currentPagePath.Length > 1)
+    {
+        currentPagePath = currentPagePath.TrimEnd('/');
+    }
+
+    var isEnglish = currentPagePath.Equals("/en", StringComparison.OrdinalIgnoreCase)
+        || currentPagePath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
+    var htmlLang = isEnglish ? "en" : "uk";
+    var siteOrigin = "https://andriibondarenko.pp.ua";
+    var siteName = isEnglish ? "Andrii Bondarenko" : "Андрій Бондаренко";
+    var authorDescriptor = isEnglish
+        ? "composer, pianist and researcher"
+        : "композитор, піаніст і дослідник";
+
+    var titleOverrides = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["/en/About"] = "Publications About Me",
+        ["/en/Video"] = "Video",
+        ["/uk/Research"] = "Дослідження"
+    };
+
+    var pageTitle = ViewData["Title"]?.ToString();
+    if (titleOverrides.TryGetValue(currentPagePath, out var correctedTitle))
+    {
+        pageTitle = correctedTitle;
+    }
+    if (string.IsNullOrWhiteSpace(pageTitle))
+    {
+        pageTitle = siteName;
+    }
+
+    var fullTitle = string.Equals(pageTitle, siteName, StringComparison.OrdinalIgnoreCase)
+        ? siteName + " | " + authorDescriptor
+        : pageTitle + " | " + siteName + " — " + authorDescriptor;
+
+    var descriptions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["/uk"] = "Офіційний сайт Андрія Бондаренка — українського композитора, піаніста й дослідника. Музичні твори, біографія, відео, наукові дослідження та публікації.",
+        ["/en"] = "Official website of Andrii Bondarenko, Ukrainian composer, pianist and music researcher. Explore musical works, biography, recordings, videos and research.",
+        ["/uk/About"] = "Публікації у пресі та матеріали про українського композитора й піаніста Андрія Бондаренка.",
+        ["/en/About"] = "Press articles and media publications featuring Ukrainian composer and pianist Andrii Bondarenko.",
+        ["/uk/Bio"] = "Біографія Андрія Бондаренка: музична освіта, композиторська та виконавська діяльність, викладацька робота й професійний шлях.",
+        ["/en/Bio"] = "Biography of Andrii Bondarenko: musical education, piano and composition studies, artistic career, teaching and research.",
+        ["/uk/Music"] = "Музичні твори Андрія Бондаренка: симфонічна, камерна, вокальна, хорова, фортепіанна та електронна музика, партитури й записи.",
+        ["/en/Music"] = "Selected musical works by Andrii Bondarenko, including orchestral, chamber, vocal, choral, piano and electronic music, with scores and recordings.",
+        ["/uk/Research"] = "Наукові праці та публікації Андрія Бондаренка з музикознавства, електронної музики, музичної освіти й сучасної музичної культури.",
+        ["/en/Research"] = "Research publications by Andrii Bondarenko on electronic music, music education and contemporary musical culture, including selected English-language articles.",
+        ["/uk/Spotify"] = "Слухайте альбоми та музичні записи українського композитора Андрія Бондаренка на Spotify.",
+        ["/en/Spotify"] = "Listen to albums and music by Ukrainian composer and pianist Andrii Bondarenko on Spotify.",
+        ["/uk/Video"] = "Відеозаписи музичних творів, виступів, інтерв’ю та навчальних матеріалів Андрія Бондаренка.",
+        ["/en/Video"] = "Watch music performances, compositions, interviews and educational videos by Ukrainian composer Andrii Bondarenko.",
+        ["/uk/Web"] = "Вебпроєкти Андрія Бондаренка: пошук мелодій за нотами, тренажер сольфеджіо та ресурси про українську музичну класику.",
+        ["/en/Web"] = "Web projects by Andrii Bondarenko, including melody search by notes, a solfeggio ear-training tool and resources for Ukrainian classical music."
+    };
+
+    var pageDescription = ViewData["Description"]?.ToString();
+    if (string.IsNullOrWhiteSpace(pageDescription))
+    {
+        if (!descriptions.TryGetValue(currentPagePath, out pageDescription))
+        {
+            pageDescription = isEnglish
+                ? "Official website of Andrii Bondarenko, Ukrainian composer, pianist and music researcher."
+                : "Офіційний сайт Андрія Бондаренка — українського композитора, піаніста й дослідника музики.";
+        }
+    }
+
+    var canonicalUrl = siteOrigin + currentPagePath;
+    var isHomePage = currentPagePath == "/"
+        || currentPagePath.Equals("/uk", StringComparison.OrdinalIgnoreCase)
+        || currentPagePath.Equals("/en", StringComparison.OrdinalIgnoreCase);
+
+    var languageAlternates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["/uk"] = "/en",
+        ["/en"] = "/uk",
+        ["/uk/About"] = "/en/About",
+        ["/en/About"] = "/uk/About",
+        ["/uk/Bio"] = "/en/Bio",
+        ["/en/Bio"] = "/uk/Bio",
+        ["/uk/Music"] = "/en/Music",
+        ["/en/Music"] = "/uk/Music",
+        ["/uk/Research"] = "/en/Research",
+        ["/en/Research"] = "/uk/Research",
+        ["/uk/Spotify"] = "/en/Spotify",
+        ["/en/Spotify"] = "/uk/Spotify",
+        ["/uk/Video"] = "/en/Video",
+        ["/en/Video"] = "/uk/Video",
+        ["/uk/Web"] = "/en/Web",
+        ["/en/Web"] = "/uk/Web"
+    };
+
+    var hasLanguagePair = languageAlternates.TryGetValue(currentPagePath, out var alternatePath);
+    var ukAlternateUrl = hasLanguagePair
+        ? (isEnglish ? siteOrigin + alternatePath : canonicalUrl)
+        : "";
+    var enAlternateUrl = hasLanguagePair
+        ? (isEnglish ? canonicalUrl : siteOrigin + alternatePath)
+        : "";
+}
+<!DOCTYPE html>
+<html lang="@htmlLang">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta property="og:title" content="@ViewData["Title"] - Андрій Бондаренко" />
-    <meta property="og:description" content="Персональний сайт Андрія Бондаренка — композитора, піаніста та дослідника музики." />
+    <title>@fullTitle</title>
+    <meta name="description" content="@pageDescription" />
+    <meta name="author" content="Andrii Bondarenko" />
+    <link rel="canonical" href="@canonicalUrl" />
+
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@pageDescription" />
     <meta property="og:image" content="https://andriibondarenko.pp.ua/images/og-image.png" />
-    <meta property="og:url" content="https://andriibondarenko.pp.ua@Context.Request.Path" />
+    <meta property="og:url" content="@canonicalUrl" />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://andriibondarenko.pp.ua@Context.Request.Path" />
+    <meta property="og:locale" content="@(isEnglish ? "en_US" : "uk_UA")" />
+    @if (hasLanguagePair)
+    {
+        <link rel="alternate" hreflang="uk-UA" href="@ukAlternateUrl" />
+        <link rel="alternate" hreflang="en" href="@enAlternateUrl" />
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@fullTitle" />
+    <meta name="twitter:description" content="@pageDescription" />
     <meta name="twitter:image" content="https://andriibondarenko.pp.ua/images/og-image.png" />
     <script type="application/ld+json">
         {
@@ -35,29 +148,11 @@
         }
     </script>
 
-    @{
-        var isEnglish = Context.Request.Path.StartsWithSegments("/en");
-        var authorTitle = isEnglish
-        ? "Andrii Bondarenko, composer, pianist, researcher"
-        : "Андрій Бондаренко, композитор, піаніст, дослідник";
-    }
-
-    <title>@ViewData["Title"] - @authorTitle</title>
-
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/bio.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PersonalSite.styles.css" asp-append-version="true" />
-
-
 </head>
-
-@{
-    var currentPagePath = Context.Request.Path.Value?.TrimEnd('/') ?? string.Empty;
-    var isHomePage = currentPagePath.Length == 0 ||
-                     currentPagePath.Equals("/uk", StringComparison.OrdinalIgnoreCase) ||
-                     currentPagePath.Equals("/en", StringComparison.OrdinalIgnoreCase);
-}
 
 <body>
     <header>
